@@ -1,8 +1,10 @@
-FROM php:8.5.12-apache
+FROM php:8.6.0-apache
 
-# Install curl for healthcheck and PHP sockets extension
+# Install curl for healthcheck and the PHP sockets and mbstring extensions.
+# The php 8.6 images no longer build mbstring in (mb_convert_encoding() needs
+# it); mbregex, deprecated in 8.6 and unused here, stays out.
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
-RUN docker-php-ext-install sockets
+RUN docker-php-ext-configure mbstring --disable-mbregex && docker-php-ext-install sockets mbstring
 
 # The production php.ini: PHP warnings go to the log (docker logs), never into a
 # response (they carry server paths, and the page shows error responses as text).
