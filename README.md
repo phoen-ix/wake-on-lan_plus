@@ -375,7 +375,8 @@ scripts/e2e.sh                         # extra arguments go to Playwright, e.g. 
 Open ideas, none scheduled:
 
   * **Security:** pre-hashed `WOL_PASSWORD` (`password_verify()`); session cookie flags
-    (`HttpOnly`, `SameSite=Strict`, `Secure` behind HTTPS); a `Permissions-Policy` header.
+    `SameSite=Strict` and `Secure` behind HTTPS (PHP 8.6 already sets `HttpOnly` and
+    `SameSite=Lax` by default); a `Permissions-Policy` header.
   * **Code:** PHP type declarations; PHPStan or Psalm in CI; a route table instead of the
     `if/elseif` chain in `index.php`; errors logged to stderr before the response.
   * **Features:** host groups/tags with bulk wake; scheduled wakes; configurable check
