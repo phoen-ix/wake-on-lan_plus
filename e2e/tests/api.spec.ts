@@ -27,7 +27,7 @@ test.describe('CONFIG.SET', () => {
   })
 
   for (const [what, body, message] of [
-    ['broken JSON', '[{', 'Invalid JSON data: Syntax error'],
+    ['broken JSON', '[{', 'Invalid JSON data: Syntax error near location 1:3'],
     ['not a list', '{"mac": "02-5E-10-00-00-11", "host": "192.0.2.11"}', 'Invalid configuration format: expected an array.'],
     ['an entry without host', '[{"mac": "02-5E-10-00-00-11"}]', "Invalid configuration entry: each item must have at least &#039;mac&#039; and &#039;host&#039; fields."],
   ] as const) {
