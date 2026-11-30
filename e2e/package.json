@@ -6,7 +6,8 @@
     "node": ">=26 <29"
   },
   "scripts": {
-    "test": "playwright test -c playwright.docs.config.ts"
+    "test": "playwright test",
+    "docs": "playwright test -c playwright.docs.config.ts"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "5.3.0",
