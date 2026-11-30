@@ -66,7 +66,9 @@ async function open(
   }: { hosts?: readonly Host[]; settings?: object; settle?: boolean } = {},
 ) {
   await seed(hosts, baseURL!);
-  await page.addInitScript((s) => localStorage.setItem('wol_settings', JSON.stringify(s)), settings);
+  await page.addInitScript((s) => {
+    localStorage.setItem('wol_settings', JSON.stringify(s));
+  }, settings);
   await page.goto('/');
   await expect(page.locator('#statTotal')).toHaveText(String(hosts.length));
   if (doSettle) await settle(page, hosts.length);
@@ -79,9 +81,9 @@ async function settle(page: Page, total: number) {
   await expect(page.locator('#hostGrid .wol-card.is-checking')).toHaveCount(0, { timeout: 30_000 });
   // Every later tick reads 0 and returns before it marks a card: only a check
   // already in flight can still be amber.
-  await page.evaluate(() =>
-    (window as unknown as { WolSettings: { set(k: string, v: unknown): void } }).WolSettings.set('checkInterval', 0),
-  );
+  await page.evaluate(() => {
+    (window as unknown as { WolSettings: { set(k: string, v: unknown): void } }).WolSettings.set('checkInterval', 0);
+  });
   await expect(page.locator('#hostGrid .wol-card.is-checking')).toHaveCount(0);
 }
 
@@ -91,7 +93,9 @@ async function shoot(page: Page, name: string, opts: { clipTo?: string; toast?: 
   await page.evaluate(() => document.fonts.ready);
   if (!opts.toast) await expect(page.locator('#toastContainer .wol-toast')).toHaveCount(0, { timeout: 15_000 });
   await expect(page.locator('#ajaxLoader')).toBeHidden();
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await page.mouse.move(0, 0);
   let clip: { x: number; y: number; width: number; height: number } | undefined;
   if (opts.clipTo) {
@@ -339,7 +343,9 @@ async function showSaveBar(page: Page) {
 
 /** Scrolled to the end of the page, the centre of `el` hits `el`: nothing fixed covers it. */
 async function expectUncovered(el: Locator) {
-  await el.page().evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await el.page().evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  });
   const hit = await el.evaluate((b) => {
     const r = b.getBoundingClientRect();
     return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));

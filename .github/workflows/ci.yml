@@ -87,6 +87,10 @@ jobs:
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
 
+      - name: Typecheck, lint and format-check the suite
+        working-directory: e2e
+        run: npm run typecheck && npm run lint && npm run format:check
+
       - name: E2E suite
         run: ARTIFACTS="$RUNNER_TEMP/e2e-run" scripts/e2e.sh
 

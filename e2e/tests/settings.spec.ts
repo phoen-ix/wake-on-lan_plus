@@ -48,7 +48,7 @@ test('compact view: a list, also after a reload', async ({ page, baseURL }) => {
 
 test('check interval "Disabled": no status checks; another interval starts them again', async ({ page, baseURL }) => {
   let checks = 0;
-  page.on('request', (r) => /aop=HOST\.CHECK/.test(r.url()) && checks++);
+  page.on('request', (r) => r.url().includes('aop=HOST.CHECK') && checks++);
   await page.clock.install();
   await open(page, baseURL, { settings: { checkInterval: 0 } });
   await page.clock.runFor(30_000);
@@ -63,9 +63,11 @@ test('check interval "Disabled": no status checks; another interval starts them 
 
 test('auto-refresh off: the page does not load the hosts until "Load Configuration"', async ({ page, baseURL }) => {
   let loads = 0;
-  page.on('request', (r) => /aop=CONFIG\.GET/.test(r.url()) && loads++);
+  page.on('request', (r) => r.url().includes('aop=CONFIG.GET') && loads++);
   await seed(HOSTS, baseURL!);
-  await page.addInitScript(() => localStorage.setItem('wol_settings', JSON.stringify({ autoRefresh: false })));
+  await page.addInitScript(() => {
+    localStorage.setItem('wol_settings', JSON.stringify({ autoRefresh: false }));
+  });
   await page.clock.install();
   await page.goto('/');
   await page.clock.runFor(5_000);

@@ -366,6 +366,8 @@ scripts/e2e.sh                         # extra arguments go to Playwright, e.g. 
     with Basic Auth on the next port. Both containers and the image are removed at the end.
   * **Magic packet:** a UDP sink inside the container checks the bytes a wake sends
     (6 × `FF`, then the MAC 16 times).
+  * **Checks:** `(cd e2e && npm run typecheck && npm run lint && npm run format:check)` for the
+    suite's own TypeScript.
   * **CI:** the `e2e` job in `ci.yml`.
 
 ---

@@ -35,7 +35,7 @@ test('download: the saved file, named wake-on-lan-<date>-<time>.json', async ({ 
   await (await openOptions(page)).getByRole('link', { name: 'Download Configuration' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^wake-on-lan-\d{8}-\d{6}\.json$/);
-  expect(JSON.parse(readFileSync((await file.path())!, 'utf8'))).toEqual(plain(HOSTS));
+  expect(JSON.parse(readFileSync(await file.path(), 'utf8'))).toEqual(plain(HOSTS));
 });
 
 test('export: the page as it is, unsaved changes included', async ({ page, baseURL }) => {

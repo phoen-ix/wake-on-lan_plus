@@ -35,6 +35,9 @@ hosts live in `config.json`. User docs: `README.md` (features, env vars, layout,
 - E2E suite: `(cd e2e && npm ci && npx playwright install chromium)`, then
   `scripts/e2e.sh [playwright args]` (e.g. `-g import`). Specs in `e2e/tests/`, the
   feature inventory in `e2e/COVERAGE.md` (add a row for every new feature).
+- e2e code checks: `(cd e2e && npm run typecheck && npm run lint && npm run format:check)`
+  (TypeScript 7 on the fleet's strict base, typed ESLint with leftovers in `eslint-suppressions.json`,
+  Prettier); `npm run lint:fix` / `npm run format` fix what they can. The app's own JS/CSS is not formatted.
 - In the phoen-ix fleet: `fleet check wake-on-lan_plus` (runs the tests in the image),
   `--e2e` the e2e suite, `--with docs` the docs tour.
 

@@ -30,7 +30,14 @@ export const NEW_HOST = {
   up: '80 (HTTP)',
 } as const;
 
-export type Host = { mac: string; host: string; cidr: string; port: string; comment: string; up: string | null };
+export interface Host {
+  mac: string;
+  host: string;
+  cidr: string;
+  port: string;
+  comment: string;
+  up: string | null;
+}
 
 /** Replace the server's config.json with `hosts` through the app's own API
  * (CONFIG.SET with the page's CSRF token), so it is idempotent. */
