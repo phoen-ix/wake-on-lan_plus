@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
 /* The e2e suite (./tests) against a running container; scripts/e2e.sh builds
  * the image, starts it twice (open, and with Basic Auth) and runs this.
@@ -25,4 +25,4 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
-})
+});
