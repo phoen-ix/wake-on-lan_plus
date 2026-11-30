@@ -15,9 +15,9 @@ This is a security-hardened, modular rewrite of the 2024 release.
 **Every screen: [the screenshot gallery](docs/screenshots/README.md).** The host grid
 [in the light theme](docs/screenshots/hosts-grid.light.png) and [on a phone](docs/screenshots/hosts-grid.mobile.png).
 
-**Contents:** [Quick Start](#quick-start-docker-compose) · [Features](#features) · [Bare Metal](#requirements-bare-metal) · [Usage](#usage) · [Configuration Format](#configuration-format) · [Languages](#internationalization) · [Project Structure](#project-structure) · [Screenshots](#screenshots) · [E2E tests](#e2e-tests) · [Roadmap](#roadmap) · [License](#license)
+**Contents:** [Quick start](#quick-start) · [Features](#features) · [Bare Metal](#requirements-bare-metal) · [Usage](#usage) · [Configuration Format](#configuration-format) · [Languages](#internationalization) · [Project Structure](#project-structure) · [Screenshots](#screenshots) · [E2E tests](#e2e-tests) · [Roadmap](#roadmap) · [License](#license)
 
-## Quick Start (Docker Compose)
+## Quick start
 
 A magic packet is a broadcast, so the container has to sit on your LAN. That is why
 `docker-compose.yml` puts it on a macvlan network with its own LAN address.
@@ -393,4 +393,5 @@ Open ideas, none scheduled:
 ---
 
 ## License
-Published under the [MIT License](LICENSE).
+
+MIT - see [LICENSE](LICENSE).
