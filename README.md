@@ -383,7 +383,7 @@ Open ideas, none scheduled:
     ports (today the fixed list above); pushed status instead of polling; per-user host
     lists.
   * **Docker:** a non-root container (Apache on a high port); `read_only: true` with only
-    `/data` and `/tmp` writable; a compose-level healthcheck.
+    `/data` and `/tmp` writable.
   * **Tests:** PHPUnit instead of `tests/test_functions.php`, with coverage.
   * **Ops:** a Prometheus `/metrics` endpoint; an access log of saves and wakes (time, IP);
     config backups on a schedule, not only on container start.

@@ -1,7 +1,28 @@
+name: wake-on-lan_plus
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
 services:
   wake-on-lan_plus:
     image: ghcr.io/phoen-ix/wake-on-lan_plus:${WAKE_ON_LAN_PLUS_IMAGE:-latest}
     container_name: ${CONTAINER_NAME:-wake-on-lan_plus}
+    restart: unless-stopped
+    logging: *logging
+    security_opt: ["no-new-privileges:true"]
+    # The entrypoint starts as root: it chowns /data to www-data, then copies the
+    # config backup into www-data's config_backups/ and prunes it; Apache drops to
+    # www-data. Magic packets are plain UDP broadcasts (SO_BROADCAST) and host
+    # checks TCP connects: no NET_RAW or NET_BROADCAST.
+    cap_drop: [ALL]
+    cap_add:
+      - CHOWN         # chown -R www-data /data
+      - DAC_OVERRIDE  # root writes the backup into a directory www-data owns
+      - SETGID        # Apache drops to www-data
+      - SETUID
     environment:
       - WOL_USERNAME=${WOL_USERNAME:-}
       - WOL_PASSWORD=${WOL_PASSWORD:-}
@@ -18,6 +39,13 @@ services:
     volumes:
       # config.json and config_backups/, outside the web root (WOL_CONFIG_DIR)
       - ./volume/config/:/data
+    healthcheck:
+      # A static file: index.php answers 401 when Basic Auth is on.
+      test: ["CMD", "curl", "-fso", "/dev/null", "http://127.0.0.1:80/assets/style.css"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 networks:
   macvlan_network:
