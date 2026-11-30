@@ -1,4 +1,4 @@
-FROM php:8.6.0-apache
+FROM php:8.6.0-apache-trixie
 
 # Install curl for healthcheck and the PHP sockets and mbstring extensions.
 # The php 8.6 images no longer build mbstring in (mb_convert_encoding() needs
