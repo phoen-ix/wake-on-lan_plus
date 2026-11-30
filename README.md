@@ -23,7 +23,7 @@ A magic packet is a broadcast, so the container has to sit on your LAN. That is 
 `docker-compose.yml` puts it on a macvlan network with its own LAN address.
 
 1. Clone the repository
-2. (Optional) Copy `example.env` to `.env` and adjust values
+2. (Optional) Copy `.env.example` to `.env` and adjust values
 3. Create a macvlan network matching your LAN:
 
 ```bash
@@ -325,7 +325,7 @@ docs/screenshots/          Screenshots + gallery (README.md)
 Dockerfile                 Docker image definition (with HEALTHCHECK)
 docker-compose.yml         Docker Compose orchestration (pulls the GHCR image)
 entrypoint.sh              Docker entrypoint script (config dir + backup)
-example.env                Environment variable template
+.env.example               Environment variable template
 .htaccess                  Protects config.json (and a leftover wake-on-lan_plus.php)
 ```
 
