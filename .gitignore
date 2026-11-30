@@ -18,3 +18,12 @@ Thumbs.db
 
 # Claude Code
 .claude/
+
+# Secrets, envs, test and coverage output (fleet STANDARDS.md)
+.venv/
+__pycache__/
+.coverage
+htmlcov/
+coverage/
+test-results/
+playwright-report/
