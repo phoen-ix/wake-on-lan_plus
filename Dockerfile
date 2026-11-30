@@ -33,9 +33,10 @@ RUN chmod +x /entrypoint.sh
 # Use the entrypoint script
 ENTRYPOINT ["/entrypoint.sh"]
 
-# Healthcheck: verify Apache is responding
+# Healthcheck: verify Apache is responding. A static file, because index.php
+# answers 401 to a probe without credentials when Basic Auth is on.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost/ || exit 1
+    CMD curl -fso /dev/null http://127.0.0.1/assets/style.css || exit 1
 
 # Expose Apache
 EXPOSE 80
