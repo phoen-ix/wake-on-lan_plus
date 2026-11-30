@@ -200,7 +200,7 @@ test.describe('remove, reorder, save, cancel', () => {
       await page.mouse.up()
       await expect(page.locator('#saveBar')).toHaveClass(/is-visible/)
       const after = await names(page)
-      expect(after.indexOf(before[0])).toBeGreaterThan(0)
+      expect(after.indexOf(before[0] ?? '')).toBeGreaterThan(0)
       expect([...after].sort()).toEqual([...before].sort())
       await save(page)
       expect(((await savedConfig(request)) as Host[]).map((h) => h.comment)).toEqual(after)

@@ -7,7 +7,8 @@
   },
   "scripts": {
     "test": "playwright test",
-    "docs": "playwright test -c playwright.docs.config.ts"
+    "docs": "playwright test -c playwright.docs.config.ts",
+    "typecheck": "tsc"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
@@ -15,7 +16,10 @@
     "@fortawesome/fontawesome-free": "5.15.4",
     "@playwright/test": "^1.65.1",
     "@popperjs/core": "2.11.8",
+    "@types/node": "^26.6.6",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "bootstrap": "5.3.3",
-    "jquery-ui-bundle": "1.12.1"
+    "jquery-ui-bundle": "1.12.1",
+    "typescript": "npm:@typescript/typescript6@~6.0.2"
   }
 }

@@ -46,7 +46,7 @@ test.describe('CONFIG.SET', () => {
     const { api } = await session(baseURL!)
     for (let i = 1; i <= 10; i++) await seedVia(api, HOSTS)
     const html = await (await api.get('/')).text()
-    const token = /"csrfToken":"([0-9a-f]{64})"/.exec(html)![1]
+    const token = /"csrfToken":"([0-9a-f]{64})"/.exec(html)?.[1] ?? ''
     const res = await api.post(SET, { headers: { 'X-CSRF-TOKEN': token }, data: plain(HOSTS) })
     expect(res.status()).toBe(429)
     expect(await res.text()).toBe('Too many requests. Please try again later.')

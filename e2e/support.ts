@@ -47,13 +47,14 @@ export async function serveCdnLocally(ctx: BrowserContext, appHost: string, leak
   // only when the installed version is the one the page asks for.
   await ctx.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\//, (route) => {
     const m = /^https:\/\/cdn\.jsdelivr\.net\/npm\/((?:@[^/]+\/)?[^@/]+)@([^/]+)\/([^?#]+)/.exec(route.request().url())
-    const pkgDir = m && path.join(MODULES, m[1])
+    const [, pkg, version, file] = m ?? []
+    const pkgDir = pkg && path.join(MODULES, pkg)
     const installed = pkgDir && JSON.parse(readFileSync(path.join(pkgDir, 'package.json'), 'utf8')).version
-    if (!m || installed !== m[2]) {
+    if (!pkgDir || !file || installed !== version) {
       leaked.push(`${route.request().url()} (installed: ${installed ?? 'none'})`)
       return route.abort()
     }
-    return fulfillFile(route, path.join(pkgDir, m[3]))
+    return fulfillFile(route, path.join(pkgDir, file))
   })
   // fonts.googleapis.com/css2?family=Outfit:wght@300;400… -> the @fontsource
   // packages' CSS for those weights, its font files served from a fake origin.
@@ -61,7 +62,7 @@ export async function serveCdnLocally(ctx: BrowserContext, appHost: string, leak
     const css = new URL(route.request().url()).searchParams
       .getAll('family')
       .flatMap((family) => {
-        const [name, axes = 'wght@400'] = family.split(':')
+        const [name = '', axes = 'wght@400'] = family.split(':')
         const pkg = name.toLowerCase().replace(/ /g, '-')
         return axes
           .replace('wght@', '')
@@ -77,7 +78,7 @@ export async function serveCdnLocally(ctx: BrowserContext, appHost: string, leak
     return route.fulfill({ body: css, headers: { ...CORS, 'content-type': 'text/css' } })
   })
   await ctx.route(/^https:\/\/fonts\.gstatic\.com\/fontsource\//, (route) => {
-    const [pkg, file] = new URL(route.request().url()).pathname.split('/').slice(2)
+    const [pkg = '', file = ''] = new URL(route.request().url()).pathname.split('/').slice(2)
     return fulfillFile(route, path.join(MODULES, '@fontsource', pkg, 'files', file))
   })
 }
