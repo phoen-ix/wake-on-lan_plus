@@ -419,17 +419,17 @@ $(function () {
             }
 
             var iconMap = {
-                success: 'fa-check-circle',
-                danger: 'fa-exclamation-circle',
-                warning: 'fa-exclamation-triangle',
-                info: 'fa-info-circle'
+                success: 'fa-circle-check',
+                danger: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
             };
 
             var $toast = $([
                 '<div class="wol-toast toast-' + style + '" role="' + (style === 'danger' || style === 'warning' ? 'alert' : 'status') + '">',
-                '  <i aria-hidden="true" class="fas ' + (iconMap[style] || iconMap.info) + ' wol-toast__icon"></i>',
+                '  <i aria-hidden="true" class="fa-solid ' + (iconMap[style] || iconMap.info) + ' wol-toast__icon"></i>',
                 '  <div class="wol-toast__body">' + message + '</div>',
-                '  <button class="wol-toast__close" aria-label="Close"><i aria-hidden="true" class="fas fa-times"></i></button>',
+                '  <button class="wol-toast__close" aria-label="Close"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>',
                 '</div>'
             ].join(''));
 
@@ -520,8 +520,8 @@ $(function () {
                 '      <div class="wol-card__port-info"></div>',
                 '    </div>',
                 '    <div class="wol-card__actions">',
-                '      <button class="wol-card-btn btn-wake btnWakeUpHost" title="Wake"><i aria-hidden="true" class="fas fa-power-off"></i></button>',
-                '      <button class="wol-card-btn btn-delete btnRemoveHost" title="Delete"><i aria-hidden="true" class="fas fa-trash-alt"></i></button>',
+                '      <button class="wol-card-btn btn-wake btnWakeUpHost" title="Wake"><i aria-hidden="true" class="fa-solid fa-power-off"></i></button>',
+                '      <button class="wol-card-btn btn-delete btnRemoveHost" title="Delete"><i aria-hidden="true" class="fa-solid fa-trash-can"></i></button>',
                 '    </div>',
                 '  </div>',
                 '  <div class="wol-card__meta">',

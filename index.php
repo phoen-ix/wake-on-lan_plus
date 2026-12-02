@@ -186,8 +186,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <title data-lang-ckey="title">Wake On Lan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css"
-          integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -198,7 +198,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <header class="wol-header">
         <a href="" class="wol-header__brand">
             <div class="wol-header__icon">
-                <i aria-hidden="true" class="fas fa-broadcast-tower"></i>
+                <i aria-hidden="true" class="fa-solid fa-tower-broadcast"></i>
             </div>
             <span class="wol-header__title" data-lang-ckey="title">Wake On Lan</span>
         </a>
@@ -221,21 +221,21 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             <!-- Options Dropdown -->
             <div class="dropdown">
                 <button class="wol-icon-btn" id="dropdownOptions" data-bs-toggle="dropdown" aria-expanded="false" title="Options">
-                    <i aria-hidden="true" class="fas fa-ellipsis-v"></i>
+                    <i aria-hidden="true" class="fa-solid fa-ellipsis-vertical"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownOptions">
-                    <li><a id="downloadConfig" class="dropdown-item" href="?aop=CONFIG.DOWNLOAD"><i aria-hidden="true" class="fa fa-file-csv"></i> <span data-lang-ckey="download_config">Download Configuration</span></a></li>
-                    <li><a id="exportConfig" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#exportModal" href="#"><i aria-hidden="true" class="fa fa-file-export"></i> <span data-lang-ckey="export_config">Export Configuration</span></a></li>
-                    <li><a id="importConfig" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#importModal" href="#"><i aria-hidden="true" class="fa fa-file-import"></i> <span data-lang-ckey="import_config">Import Configuration</span></a></li>
+                    <li><a id="downloadConfig" class="dropdown-item" href="?aop=CONFIG.DOWNLOAD"><i aria-hidden="true" class="fa-solid fa-file-csv"></i> <span data-lang-ckey="download_config">Download Configuration</span></a></li>
+                    <li><a id="exportConfig" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#exportModal" href="#"><i aria-hidden="true" class="fa-solid fa-file-export"></i> <span data-lang-ckey="export_config">Export Configuration</span></a></li>
+                    <li><a id="importConfig" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#importModal" href="#"><i aria-hidden="true" class="fa-solid fa-file-import"></i> <span data-lang-ckey="import_config">Import Configuration</span></a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a id="loadConfigFromServer" class="dropdown-item" href="#"><i aria-hidden="true" class="fa fa-folder-open"></i> <span data-lang-ckey="load_config">Load Configuration</span></a></li>
-                    <li style="display: none;"><a id="saveConfigToServer" class="dropdown-item" href="#"><i aria-hidden="true" class="fa fa-save"></i> <span data-lang-ckey="save_config">Save Configuration</span></a></li>
+                    <li><a id="loadConfigFromServer" class="dropdown-item" href="#"><i aria-hidden="true" class="fa-solid fa-folder-open"></i> <span data-lang-ckey="load_config">Load Configuration</span></a></li>
+                    <li style="display: none;"><a id="saveConfigToServer" class="dropdown-item" href="#"><i aria-hidden="true" class="fa-solid fa-floppy-disk"></i> <span data-lang-ckey="save_config">Save Configuration</span></a></li>
                 </ul>
             </div>
 
             <!-- Settings Button -->
             <button class="wol-icon-btn" id="openSettings" title="Settings">
-                <i aria-hidden="true" class="fas fa-cog"></i>
+                <i aria-hidden="true" class="fa-solid fa-gear"></i>
             </button>
         </div>
     </header>
@@ -248,7 +248,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     <!-- Empty state (shown when no hosts) -->
     <div id="emptyState" class="wol-empty" style="display: none;">
-        <div class="wol-empty__icon"><i aria-hidden="true" class="fas fa-network-wired"></i></div>
+        <div class="wol-empty__icon"><i aria-hidden="true" class="fa-solid fa-network-wired"></i></div>
         <div class="wol-empty__title">No hosts configured</div>
         <div class="wol-empty__text">Add your first network device to start sending magic packets.</div>
     </div>
@@ -263,14 +263,14 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
 <!-- ========== FLOATING ADD BUTTON ========== -->
 <button class="wol-fab" id="fabAddHost" title="Add Host">
-    <i aria-hidden="true" class="fas fa-plus"></i>
+    <i aria-hidden="true" class="fa-solid fa-plus"></i>
 </button>
 
 <!-- ========== SAVE / CANCEL BAR ========== -->
 <div class="wol-save-bar" id="saveBar">
     <span class="wol-save-bar__label">Unsaved changes</span>
-    <button id="cancelButton" class="wol-btn wol-btn-danger"><i aria-hidden="true" class="fas fa-times"></i> Cancel</button>
-    <button id="saveButton" class="wol-btn wol-btn-success"><i aria-hidden="true" class="fas fa-check"></i> Save</button>
+    <button id="cancelButton" class="wol-btn wol-btn-danger"><i aria-hidden="true" class="fa-solid fa-xmark"></i> Cancel</button>
+    <button id="saveButton" class="wol-btn wol-btn-success"><i aria-hidden="true" class="fa-solid fa-check"></i> Save</button>
 </div>
 
 <!-- ========== TOAST CONTAINER ========== -->
@@ -281,7 +281,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 <div class="wol-settings-panel" id="settingsPanel">
     <div class="wol-settings__header">
         <span class="wol-settings__title">Settings</span>
-        <button class="wol-settings__close" id="closeSettings" aria-label="Close"><i aria-hidden="true" class="fas fa-times"></i></button>
+        <button class="wol-settings__close" id="closeSettings" aria-label="Close"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="wol-settings__body">
 
@@ -473,7 +473,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="addHostModalLabel"><i aria-hidden="true" class="fas fa-plus" style="margin-right:8px; color:var(--wol-accent);"></i>Add Host</h5>
+                <h5 class="modal-title" id="addHostModalLabel"><i aria-hidden="true" class="fa-solid fa-plus" style="margin-right:8px; color:var(--wol-accent);"></i>Add Host</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -502,7 +502,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             </div>
             <div class="modal-footer">
                 <button type="button" class="wol-btn wol-btn-ghost" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" id="addHost" class="wol-btn wol-btn-primary"><i aria-hidden="true" class="fas fa-plus"></i> Add Host</button>
+                <button type="button" id="addHost" class="wol-btn wol-btn-primary"><i aria-hidden="true" class="fa-solid fa-plus"></i> Add Host</button>
             </div>
         </div>
     </div>
@@ -512,7 +512,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 <!-- ========== TEMPLATES ========== -->
 <script id="tableRowTemplate" type="text/template">
     <tr data-wol='{{this.dataWol}}'>
-        <td class="align-middle"><i aria-hidden="true" class="fa fa-question"></i></td>
+        <td class="align-middle"><i aria-hidden="true" class="fa-solid fa-question"></i></td>
         <td class="align-middle">{{this.mac}}</td>
         <td class="align-middle">{{this.host}}</td>
         <td class="align-middle">{{this.cidr}}</td>
@@ -520,8 +520,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         <td class="align-middle">{{this.comment}}</td>
         <td class="align-middle">
             <div class="d-flex flex-row justify-content-end">
-                <button type="button" class="btnWakeUpHost btn btn-outline-success btn-sm mx-1"><i aria-hidden="true" class="fa fa-rocket"></i></button>
-                <button type="button" class="btnRemoveHost btn btn-outline-danger btn-sm mx-1"><i aria-hidden="true" class="fa fa-trash-alt"></i></button>
+                <button type="button" class="btnWakeUpHost btn btn-outline-success btn-sm mx-1"><i aria-hidden="true" class="fa-solid fa-rocket"></i></button>
+                <button type="button" class="btnRemoveHost btn btn-outline-danger btn-sm mx-1"><i aria-hidden="true" class="fa-solid fa-trash-can"></i></button>
             </div>
         </td>
     </tr>
